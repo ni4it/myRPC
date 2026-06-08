@@ -1,0 +1,30 @@
+<svg width="100%" viewBox="0 0 680 560" xmlns="http://www.w3.org/2000/svg" role="img"><title>myRPC request lifecycle</title><desc>Step by step: client builds JSON, server receives it, checks the whitelist, forks a child to run the command, captures output, and returns the reply.</desc>
+<style>.ts{font:12px sans-serif;fill:#5f5e5a}.th{font:500 14px sans-serif}</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#5f5e5a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="180" y="30" width="320" height="50" rx="8" fill="#e6f1fb" stroke="#185fa5" stroke-width="0.5"/>
+<text class="th" x="340" y="60" text-anchor="middle" fill="#0c447c">client encodes {"login","command"}</text>
+<line x1="340" y1="80" x2="340" y2="108" stroke="#5f5e5a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="180" y="108" width="320" height="50" rx="8" fill="#e1f5ee" stroke="#0f6e56" stroke-width="0.5"/>
+<text class="th" x="340" y="138" text-anchor="middle" fill="#085041">server receives over socket</text>
+<line x1="340" y1="158" x2="340" y2="186" stroke="#5f5e5a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="180" y="186" width="320" height="50" rx="8" fill="#e1f5ee" stroke="#0f6e56" stroke-width="0.5"/>
+<text class="th" x="340" y="216" text-anchor="middle" fill="#085041">decode + check whitelist</text>
+<text class="ts" x="120" y="262" text-anchor="middle">denied</text>
+<path d="M180 211 L120 211 L120 300" fill="none" stroke="#5f5e5a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="40" y="300" width="150" height="56" rx="8" fill="#fcebeb" stroke="#a32d2d" stroke-width="0.5"/>
+<text class="th" x="115" y="324" text-anchor="middle" fill="#791f1f">reply code 1</text>
+<text class="ts" x="115" y="342" text-anchor="middle">permission denied</text>
+<text class="ts" x="360" y="262" text-anchor="start">allowed</text>
+<line x1="340" y1="236" x2="340" y2="300" stroke="#5f5e5a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="220" y="300" width="240" height="56" rx="8" fill="#faece7" stroke="#993c1d" stroke-width="0.5"/>
+<text class="th" x="340" y="324" text-anchor="middle" fill="#712b13">fork child -> bash -c</text>
+<text class="ts" x="340" y="342" text-anchor="middle">stdout/stderr to tmp files</text>
+<line x1="340" y1="356" x2="340" y2="384" stroke="#5f5e5a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="220" y="384" width="240" height="56" rx="8" fill="#faeeda" stroke="#854f0b" stroke-width="0.5"/>
+<text class="th" x="340" y="408" text-anchor="middle" fill="#633806">read output, build reply</text>
+<text class="ts" x="340" y="426" text-anchor="middle">code 0 stdout / code 1 stderr</text>
+<line x1="340" y1="440" x2="340" y2="468" stroke="#5f5e5a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="180" y="468" width="320" height="50" rx="8" fill="#e6f1fb" stroke="#185fa5" stroke-width="0.5"/>
+<text class="th" x="340" y="498" text-anchor="middle" fill="#0c447c">client prints result, exits with code</text>
+<path d="M115 356 L115 493 L178 493" fill="none" stroke="#5f5e5a" stroke-width="1.5" marker-end="url(#arrow)"/>
+</svg>

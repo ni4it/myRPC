@@ -1,0 +1,11 @@
+Package: myrpc-client
+Version: 1.0.0
+Section: utils
+Priority: optional
+Architecture: amd64
+Maintainer: myRPC project <myrpc@example.org>
+Depends: libc6
+Description: myRPC client utility
+ Console utility to send a BASH command together with the current user
+ name to a myRPC-server over a stream or datagram socket and print the
+ result.

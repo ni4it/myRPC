@@ -1,0 +1,15 @@
+# Object files
+*.o
+*.obj
+# Binaries
+myRPC-client/myRPC-client
+myRPC-server/myRPC-server
+# Debian build artefacts
+*.deb
+*_amd64/
+*_arm64/
+packages/
+# Editor / OS noise
+*~
+*.swp
+.DS_Store

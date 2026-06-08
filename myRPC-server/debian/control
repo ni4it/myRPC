@@ -1,0 +1,12 @@
+Package: myrpc-server
+Version: 1.0.0
+Section: admin
+Priority: optional
+Architecture: amd64
+Maintainer: myRPC project <myrpc@example.org>
+Depends: libc6, bash
+Description: myRPC server daemon
+ Daemon that receives BASH commands from authenticated clients (login
+ whitelist), executes them in separate processes and returns the output.
+ Reads configuration from /etc/myRPC/myRPC.conf and the user whitelist
+ from /etc/myRPC/users.conf.

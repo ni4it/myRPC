@@ -1,0 +1,10 @@
+#!/bin/sh
+set -e
+if [ "$1" = "configure" ]; then
+    if command -v systemctl >/dev/null 2>&1; then
+        systemctl daemon-reload || true
+        systemctl enable myRPC-server.service || true
+        systemctl restart myRPC-server.service || true
+    fi
+fi
+exit 0

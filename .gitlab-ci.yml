@@ -1,0 +1,51 @@
+# CI/CD pipeline for myRPC.
+# Stages: build the binaries, run functional tests, build deb packages.
+# Deployment to Astra stands is done via the "deploy" stage (manual).
+
+stages:
+  - build
+  - test
+  - package
+  - deploy
+
+variables:
+  DEBIAN_FRONTEND: noninteractive
+
+build:
+  stage: build
+  image: astralinux/astralinuxse:1.7
+  script:
+    - apt-get update && apt-get install -y build-essential
+    - make all
+  artifacts:
+    paths:
+      - myRPC-client/myRPC-client
+      - myRPC-server/myRPC-server
+    expire_in: 1 hour
+
+test:
+  stage: test
+  image: astralinux/astralinuxse:1.7
+  script:
+    - apt-get update && apt-get install -y build-essential
+    - sh scripts/run-tests.sh
+
+package:
+  stage: package
+  image: astralinux/astralinuxse:1.7
+  script:
+    - apt-get update && apt-get install -y build-essential dpkg-dev
+    - make deb
+  artifacts:
+    paths:
+      - packages/*.deb
+
+deploy:
+  stage: deploy
+  when: manual
+  script:
+    # Copy packages to the Astra stands and install via the local repo.
+    - scp packages/myrpc-server_*.deb astra-server:/tmp/
+    - scp packages/myrpc-client_*.deb astra-client:/tmp/
+    - ssh astra-server "sudo dpkg -i /tmp/myrpc-server_*.deb"
+    - ssh astra-client "sudo dpkg -i /tmp/myrpc-client_*.deb"
